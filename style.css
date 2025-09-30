@@ -1,0 +1,175 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Light mode */
+body.light {
+  background: #f9fafb;
+  color: #111827;
+}
+
+body.light nav {
+  background: rgba(255, 255, 255, 0.8);
+}
+body.light nav ul li a { color: #111827; }
+body.light .card, 
+body.light .project-card {
+  background: #e5e7eb;
+  color: #111827;
+}
+body.light footer {
+  background: rgba(200, 200, 200, 0.8);
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(0,0,0,0.7);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+nav h1 { font-size: 24px; font-weight: bold; }
+
+nav ul { list-style: none; display: flex; gap: 20px; }
+
+nav ul li a {
+  text-decoration: none; color: white; font-size: 18px; transition: 0.3s;
+}
+nav ul li a:hover { color: #ffcc00; }
+
+/* Toggle button */
+#themeToggle {
+  margin-left: 20px;
+  padding: 8px 12px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ffcc00;
+  transition: 0.3s;
+}
+#themeToggle:hover { background: #ffaa00; }
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-text h2 { font-size: 40px; margin-bottom: 15px; }
+.hero-text p { font-size: 20px; margin-bottom: 25px; }
+.btn {
+  padding: 12px 20px;
+  background: #ffcc00;
+  color: black;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn:hover { background: #ffaa00; }
+
+/* About */
+.about { padding: 80px 20px; background: #1e293b; }
+.about h2 { font-size: 32px; margin-bottom: 20px; }
+.about p { max-width: 700px; margin: auto; margin-bottom: 30px; font-size: 18px; }
+.skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.card {
+  background: #334155;
+  padding: 20px;
+  border-radius: 12px;
+  width: 250px;
+  text-align: center;
+  transition: 0.3s;
+}
+.card:hover { background: #475569; transform: translateY(-5px); }
+
+/* Portfolio */
+.portfolio { padding: 80px 20px; }
+.portfolio h2 { font-size: 32px; margin-bottom: 30px; }
+.projects { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.project-card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: left;
+  transition: 0.3s;
+}
+.project-card:hover { background: #334155; transform: translateY(-5px); }
+
+/* Gallery */
+.gallery { padding: 80px 20px; background: #1e293b; }
+.gallery h2 { margin-bottom: 30px; font-size: 32px; }
+.gallery .images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.gallery img {
+  width: 250px; border-radius: 12px;
+  transition: 0.4s; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+.gallery img:hover { transform: scale(1.1); }
+
+/* Contact */
+.contact { padding: 80px 20px; }
+.contact form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.contact input, .contact textarea {
+  padding: 12px; border-radius: 10px; border: none; font-size: 16px;
+}
+.contact button {
+  padding: 12px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.contact button:hover { background: #ffaa00; }
+#formMessage { margin-top: 10px; font-size: 16px; }
+
+/* Footer */
+footer { padding: 20px; text-align: center; background: rgba(0,0,0,0.8); font-size: 14px; }
+
+/* Scroll animations */
+.scroll-anim {
+  opacity: 0; transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+.scroll-anim.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav { flex-direction: column; padding: 10px 20px; }
+  nav ul { flex-direction: column; margin-top: 10px; gap: 10px; }
+  .skills, .projects { flex-direction: column; align-items: center; }
+  .gallery img { width: 90%; }
+}
